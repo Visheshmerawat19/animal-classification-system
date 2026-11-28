@@ -1,0 +1,12 @@
+{
+  "model": "MobileNetV2 pretrained on ImageNet",
+  "checked_on": "2026-11-28",
+  "kind": "four end-to-end local photo uploads; not a held-out accuracy evaluation",
+  "samples": [
+    {"visual_subject": "Buffalo photo", "prediction": "Buffalo", "score_percent": 66.9, "status": "matched"},
+    {"visual_subject": "Cattle photo", "prediction": "Cattle", "score_percent": 72.9, "status": "matched"},
+    {"visual_subject": "Unrelated handwritten page", "prediction": "Unsupported image", "score_percent": 76.42, "status": "rejected"},
+    {"visual_subject": "Dark bovine photo (user-labelled buffalo)", "prediction": "Buffalo", "score_percent": 9.67, "status": "low-confidence secondary buffalo match"}
+  ],
+  "limitations": "Four previously uploaded example images were submitted through the live Flask API. The model is general-purpose ImageNet, not trained or calibrated on this project's dataset. These results are not accuracy metrics; the final buffalo match is low confidence."
+}

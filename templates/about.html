@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}About This Project | Field Notes{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ABOUT THIS PROJECT</span><h1>A small study in animal image classification</h1><p>This student project looks at whether a photo classifier can distinguish cattle and buffalo, while recognizing when an image is outside those classes.</p></section>
+<section class="content-card"><h2>What it is designed to do</h2><p>The website accepts an image, checks that it is readable, and is designed to pass it to a trained three-class model: cattle, buffalo, or other. If the model selects “other” or is unsure, the image should be marked unsupported rather than shown as cattle or buffalo.</p><h2>Current project status</h2><p>The website and upload checks are in place. The labeled training folders are empty, so the classifier has not been trained. Until that changes, the app can validate a file but cannot identify its subject.</p><h2>What still affects accuracy</h2><p>A useful model needs correctly labeled photos with variety in breeds, angles, lighting, and backgrounds. Its results should be measured on a separate test set that was not used during training.</p></section>
+{% endblock %}

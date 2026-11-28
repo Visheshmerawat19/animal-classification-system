@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Project Data | Cattle and Buffalo Classifier{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">PROJECT CHECK-IN</span><h1>Data and testing</h1><p>A plain summary of what is in the project today and what has actually been checked.</p></section>
+<section class="content-card analysis-card">
+  <h2>Images in the dataset</h2><p>Counts below come from the labeled raw folders. There are no training or evaluation results until real labeled images are added.</p>
+  <div class="metric-grid"><div class="metric"><span>Cattle photos</span><strong>{{ dataset_counts.cattle }}</strong></div><div class="metric"><span>Buffalo photos</span><strong>{{ dataset_counts.buffalo }}</strong></div><div class="metric"><span>Other photos</span><strong>{{ dataset_counts.other }}</strong></div></div>
+  <h2>Photo checks</h2><p>Four photos already uploaded to this project were run through the general ImageNet model: cattle, buffalo, an unrelated handwritten page, and the dark bovine photo that was being marked Cattle. A separate automated suite covers four upload scenarios using generated samples and invalid files.</p>
+  {% if sample_analysis %}<div class="table-wrap"><table><thead><tr><th>Photo checked</th><th>Model result</th><th>Score used</th></tr></thead><tbody>{% for sample in sample_analysis.samples %}<tr><td>{{ sample.visual_subject }}</td><td>{{ sample.prediction }}</td><td>{{ sample.score_percent }}%</td></tr>{% endfor %}</tbody></table></div><p class="privacy-note">These examples are a small smoke check, not a formal accuracy test. Scores are ImageNet class scores, not a promise that an answer is correct. The dark bovine photo was matched to Buffalo using a weaker secondary label.</p>{% endif %}
+  <div class="metric-grid"><div class="metric"><span>Automated upload scenarios</span><strong>4</strong></div><div class="metric"><span>Photo examples checked</span><strong>{{ sample_analysis.samples|length if sample_analysis else 0 }}</strong></div><div class="metric"><span>Saved prediction records</span><strong>{{ prediction_summary.total }}</strong></div></div>
+  <h2>What the results mean</h2>
+  {% if model_mode == 'imagenet-baseline' %}<p>The current model is pretrained on ImageNet, not this project's photos. The ambiguous dark bovine example is now labelled Buffalo from a weaker secondary score and clearly marked low confidence. These few uploads are smoke checks, not accuracy results. Formal project metrics still require labeled training data and a separate held-out evaluation.</p>{% elif model_mode == 'project-trained' %}<p>A project-trained model is installed. Measured accuracy and other metrics will appear after evaluation on the held-out test split.</p>{% else %}<p>No classifier is installed, so the app can validate files but cannot identify the animal yet.</p>{% endif %}
+  <p>Saved prediction records and their scores are listed below from this local app's history. ImageNet scores are model outputs, not verified probabilities.</p>
+</section>
+{% endblock %}

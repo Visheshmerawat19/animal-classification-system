@@ -1,0 +1,8 @@
+# Recommended native Windows setup: Python 3.10
+Flask==3.0.3
+tensorflow==2.10.1
+numpy==1.23.5
+Pillow==10.4.0
+opencv-python==4.10.0.84
+scikit-learn==1.5.2
+matplotlib==3.9.2

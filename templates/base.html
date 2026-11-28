@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Field Notes | Cattle and Buffalo Classifier{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='photo-art-3') }}">
+</head><body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">F</span> Field Notes</a>
+<nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('classify') }}">Try a photo</a><a href="{{ url_for('how_it_works') }}">How it works</a><a href="{{ url_for('dashboard') }}">Data &amp; testing</a><a href="{{ url_for('history') }}">History</a><a href="{{ url_for('about') }}">About</a></nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<section class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</section>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<dialog class="photo-dialog" id="photoDialog" aria-labelledby="photoDialogTitle" data-predict-url="{{ url_for('api_predict') }}">
+  <div class="photo-dialog__surface">
+    <header class="photo-dialog__header"><div><span class="eyebrow">FIELD NOTES PHOTO CHECK</span><h2 id="photoDialogTitle">Add a photo</h2></div><button class="icon-button" type="button" data-close-photo aria-label="Close dialog">&#10005;</button></header>
+    <button class="photo-plus" type="button" id="photoPlus" aria-label="Choose how to add a photo"><span aria-hidden="true">+</span><strong>Add a photo</strong><small>Camera or a photo from your device</small></button>
+    <div class="photo-options" id="photoOptions" hidden>
+      <button class="photo-option" type="button" data-photo-source="camera"><span aria-hidden="true">&#128247;</span><strong>Take Photo</strong><small>Use your camera</small></button>
+      <button class="photo-option" type="button" data-photo-source="gallery"><span aria-hidden="true">&#128444;</span><strong>Choose from Gallery</strong><small>Select a saved photo</small></button>
+      <button class="photo-option" type="button" data-photo-source="files"><span aria-hidden="true">&#128193;</span><strong>Browse Files</strong><small>Choose a file on your device</small></button>
+    </div>
+    <div class="camera-panel" id="cameraPanel" hidden><video id="cameraPreview" autoplay muted playsinline aria-label="Live camera preview"></video><div class="camera-buttons"><button class="btn primary" type="button" id="captureButton">Capture Photo</button><button class="btn secondary" type="button" data-show-options>Cancel camera</button></div><div class="capture-review" id="captureReview" hidden><img id="capturedImage" alt="Captured photo preview"><div class="camera-buttons"><button class="btn secondary" type="button" id="retakeButton">Retake Photo</button><button class="btn primary" type="button" id="useCapturedButton">Use Photo</button></div></div></div>
+    <div class="selected-photo" id="selectedPhoto" hidden><img id="modalImagePreview" alt="Selected photo preview"><div class="selected-photo__details"><strong id="modalFilename"></strong><span id="modalCategory"></span></div><div class="selected-photo__actions"><button class="btn secondary" type="button" data-show-options>Change Photo</button><button class="btn secondary" type="button" id="removePhotoButton">Remove Photo</button></div></div>
+    <input class="visually-hidden" type="file" id="galleryInput" accept="image/*,.jpg,.jpeg,.png,.webp" aria-label="Choose a photo from gallery">
+    <input class="visually-hidden" type="file" id="browseInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="Browse image files">
+    <p class="photo-error" id="photoError" role="alert" aria-live="polite"></p>
+    <div class="photo-result" id="photoResult" aria-live="polite" hidden><span class="eyebrow" id="photoResultStatus">CLASSIFICATION RESULT</span><h3 id="photoResultTitle"></h3><p id="photoResultMessage"></p><div class="photo-result__confidence" id="photoResultConfidence"></div></div>
+    <div class="photo-dialog__footer"><button class="btn secondary" type="button" data-close-photo>Close</button><button class="btn primary" type="button" id="analyzePhotoButton" disabled>Check this photo</button></div>
+  </div>
+</dialog>
+<footer><strong>Field Notes</strong><span>A student project about cattle and buffalo image classification</span><small>Local project preview</small></footer>
+<script src="{{ url_for('static', filename='js/main.js', v='photo-plus-2') }}"></script>{% block scripts %}{% endblock %}
+</body></html>

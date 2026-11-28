@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Try a Photo | Field Notes{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">IMAGE CLASSIFIER</span><h1>Try a photo</h1><p>Upload cattle or buffalo, or try another subject. The current general image model marks other recognized objects as unsupported.</p></section>
+<section class="classify-layout">
+  {% if model_mode == 'imagenet-baseline' %}<div class="classifier-note"><strong>Photo checker ready</strong><span>This demo uses a general ImageNet model to recognize cattle-like and buffalo labels and flag other objects. It has not been trained or formally evaluated on this project's dataset, so treat results as a guide.</span></div>{% elif not model_ready %}<div class="classifier-note"><strong>The photo checker is still being prepared.</strong><span>File checks work now, but no image model is installed. Uploading a photo will not produce an animal prediction yet.</span></div>{% endif %}
+  <form class="upload-panel" method="post" enctype="multipart/form-data" id="uploadForm">
+    <label class="dropzone" id="dropzone"><input type="file" name="image" id="imageInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required><span class="upload-icon">&#8593;</span><strong>Drop your image here</strong><span>or browse files from your device</span><small>JPG, JPEG, PNG or WEBP &#183; Maximum 10 MB</small><img id="preview" alt="Selected image preview" hidden></label>
+    <p class="client-message" id="uploadMessage" aria-live="polite"></p>
+    <div class="upload-actions"><button class="btn primary" type="submit" id="analyzeButton">Check this photo <span aria-hidden="true">&#8594;</span></button><button class="btn secondary" type="button" id="clearButton">Clear</button></div>
+    <p class="privacy-note">This local demo keeps uploaded photos in the project folder. Use images you have permission to use.</p>
+  </form>
+  <div class="result-panel"><span class="eyebrow">YOUR RESULT</span>
+    {% if result %}<div class="result-state {{ 'good' if result.success else ('unavailable' if result.status == 'unavailable' else 'bad') }}">
+      {% if uploaded_image_data %}<img class="classified-image" src="{{ uploaded_image_data }}" alt="Uploaded image: {{ uploaded_name }}">{% endif %}
+      <div class="result-symbol">{{ '&#10003;'|safe if result.success else '!' }}</div><h2>{{ result.prediction }}</h2><p>{{ result.message }}</p>
+      {% if result.confidence is not none %}<div class="confidence"><div><span>{{ 'Top ImageNet score' if model_mode == 'imagenet-baseline' else 'Model confidence' }}</span><strong>{{ result.confidence }}%</strong></div><div class="meter"><i style="width:{{ result.confidence }}%"></i></div></div>{% endif %}
+    </div>{% else %}<div class="empty-result"><div class="empty-symbol">&#9671;</div><h2>Your result will appear here</h2><p>Choose a photo and select Check this photo to continue.</p></div>{% endif %}
+  </div>
+</section>
+<section class="content-card classify-shortcut"><h2>Use your camera or gallery</h2><p>Choose a category first, then take a photo or select one from your device.</p><button class="btn primary" type="button" data-open-photo data-animal="">Open photo options</button></section>
+{% endblock %}

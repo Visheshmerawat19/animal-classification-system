@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Animal Classifier | Cattle and Buffalo{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">STUDENT PROJECT · IMAGE CLASSIFICATION</span>
+    <h1>A simple way to sort <em>cattle and buffalo</em> photos.</h1>
+    <p>Choose a cattle or buffalo photo to try the image checker. It can also flag photos that do not match those animals. Results use a general image model, so check each result carefully.</p>
+    <a class="btn primary" href="{{ url_for('classify') }}" data-open-photo data-animal="">Try an image <span aria-hidden="true">&#8594;</span></a>
+    <div class="hero-note">A practical student project, built around a simple question: what is in this photo?</div>
+  </div>
+  <div class="hero-art" aria-label="Open photo upload"><a class="art-open" href="{{ url_for('classify') }}" data-open-photo aria-label="Add a cattle or buffalo photo"></a><div class="art-circle" aria-hidden="true">C / B</div><a class="animal-card cow" href="{{ url_for('classify') }}" data-open-photo data-animal="Cattle"><span>01</span><span>Cattle</span></a><a class="animal-card buffalo" href="{{ url_for('classify') }}" data-open-photo data-animal="Buffalo"><span>02</span><span>Buffalo</span></a><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-caption">Tap anywhere to add a photo</span></div>
+</section>
+<section class="section"><div class="section-heading"><span class="eyebrow">THE PROCESS</span><h2>From photo to result</h2><p>Three clear steps, with an honest message when the classifier is not ready.</p></div>
+  <div class="feature-grid"><article class="feature"><b>01 · Choose</b><h3>Pick a photo</h3><p>Use a clear JPG, PNG or WEBP image from your device.</p></article><article class="feature"><b>02 · Check</b><h3>Review the image</h3><p>The app checks that the upload is readable, then looks at its contents.</p></article><article class="feature"><b>03 · See</b><h3>Get the result</h3><p>See cattle, buffalo, or an unsupported result with the model's confidence.</p></article></div>
+</section>
+<section class="cta"><div><span class="eyebrow">PROJECT NOTE</span><h2>Try it with a photo</h2><p>The current checker uses a general image-recognition model. It is useful for a demonstration, but has not been trained or measured on this project's dataset.</p></div><a class="btn light" href="{{ url_for('dashboard') }}">View project data →</a></section>
+{% endblock %}
