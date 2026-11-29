@@ -70,3 +70,9 @@ The automated tests cover page routes, health response, upload validation, corru
 ## Limitations and deployment
 
 Dataset diversity, label accuracy, class balance, and independent test quality determine model performance. Confidence scores are not guarantees. The Flask server is for local demonstration: change the development secret key, disable debug mode, and review retention and security before deployment.
+
+### Deploy to Render
+
+The repository includes a Render Blueprint. In Render, create a **Blueprint** from this GitHub repository and apply the `render.yaml` configuration. It pins Python 3.10 for TensorFlow 2.10.1 and generates a production Flask secret automatically.
+
+The included free web service uses ephemeral storage: uploaded files and SQLite prediction history can be lost when the service restarts or redeploys. Free services can also spin down when idle. Use a paid instance with a persistent disk if prediction history and uploads must survive restarts.
